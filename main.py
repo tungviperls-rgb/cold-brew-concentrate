@@ -1,9 +1,13 @@
 #!/usr/bin/env python3
-"""Write the v6 cold-brew concentrate formula to entry.txt.
+"""Write the v7 cold-brew concentrate formula to entry.txt.
 
 Competition gate: 1-180 characters, one line. This entry is held to a
 stricter 175-character / 175-byte margin, pure ASCII. Output goes to
 $MAKEFUN_OUTPUT_DIR/entry.txt, falling back to /output/entry.txt.
+
+v7 changes the spec itself, not just the wording: round 100g/800g
+numbers, a medium roast, and a new anti-bitter secret (sift out the
+bitter dust/fines before steeping) plus a rinsed paper filter.
 """
 
 import os
@@ -12,34 +16,33 @@ import sys
 import tempfile
 
 ENTRY = (
-    "90g med-dark sea-salt-grind coffee +720g filtered 20C water 1:8, "
-    "1g salt vs bitter. 1L jar, wet, stir 30s, lid, fridge 18h. "
-    "Paper-filter, no squeeze. ~540g=6x90g+90g ice. 7d."
+    "100g medium sea-salt-grind coffee, sift bitter dust, "
+    "+800g filtered 20C water 1:8. 1.5L jar, stir 30s, lid, "
+    "fridge 18h. Rinse paper-filter, no press. "
+    "~600g=6x100g+100g ice. 7d"
 )
 
 MAX_CHARS = 175
 MAX_BYTES = 175
 
 REQUIRED_TOKENS = (
-    "90g",              # coffee grams
-    "med-dark",         # roast level
+    "100g",             # coffee grams (round dose)
+    "medium",           # roast level: less inherent bitterness
     "sea-salt-grind",   # concrete grind cue
     "coffee",
-    "720g",             # water grams
+    "sift bitter dust",  # pro secret: fines over-extract bitter
+    "800g",             # water grams
     "filtered",         # water quality
     "20C",              # start temperature
     "1:8",              # brew ratio
-    "1g salt",          # anti-bitter secret
-    "bitter",
-    "1L jar",           # vessel size
-    "wet",              # wet the grounds before steeping
+    "1.5L jar",         # vessel sized for the batch, stir headroom
     "stir 30s",
     "lid",              # sealed steep: no fridge odors
     "fridge 18h",       # steep
-    "Paper-filter",
-    "no squeeze",
-    "~540g",            # yield
-    "6x90g+90g",        # six exact dilution servings
+    "Rinse paper-filter",  # no paper taste in the cup
+    "no press",         # gravity only: pressing squeezes out bitter
+    "~600g",            # yield
+    "6x100g+100g",      # six exact dilution servings
     "7d",               # storage life
 )
 
@@ -66,13 +69,19 @@ def validate(entry: str) -> None:
 
 
 def check_ratio_math() -> None:
-    """Numbers must agree: 720/90 = 1:8; grounds retain ~2x their weight,
-    so yield is ~540g, exactly six 90g servings diluted 90g+90g."""
-    coffee_g, water_g = 90, 720
+    """Numbers must agree: 800/100 = 1:8; grounds retain ~2x their
+    weight, so yield is ~600g, exactly six 100g servings. Each serving
+    diluted with an equal 100g of ice lands at a nominal 1:16 final
+    strength (half the 1:8 concentrate) as the ice melts."""
+    coffee_g, water_g = 100, 800
     assert water_g == coffee_g * 8, "brew ratio is not 1:8"
     yield_g = water_g - 2 * coffee_g
-    assert yield_g == 540, f"expected ~540g yield, computed {yield_g}g"
-    assert yield_g == 6 * 90, "yield is not six 90g servings"
+    assert yield_g == 600, f"expected ~600g yield, computed {yield_g}g"
+    assert yield_g == 6 * 100, "yield is not six 100g servings"
+    serving_g, ice_g = 100, 100
+    assert serving_g + ice_g == 2 * serving_g, "dilution is not 1:1"
+    final_ratio = 8 * (serving_g + ice_g) // serving_g
+    assert final_ratio == 16, f"final strength is 1:{final_ratio}, not 1:16"
 
 
 def output_path() -> str:

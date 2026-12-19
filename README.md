@@ -2,7 +2,7 @@
 [![rank](https://make.fun/badge/u-bryanphan-the-3-minute-barista-cold-brew-b7bdcc5f/tungviperls-rgb/cold-brew-concentrate/rank.svg)](https://make.fun/bounty/u-bryanphan-the-3-minute-barista-cold-brew-b7bdcc5f/leaderboard?utm_source=github&utm_medium=readme&utm_campaign=u-bryanphan-the-3-minute-barista-cold-brew-b7bdcc5f)
 [![reward](https://make.fun/badge/u-bryanphan-the-3-minute-barista-cold-brew-b7bdcc5f/tungviperls-rgb/cold-brew-concentrate/reward.svg)](https://make.fun/bounty/u-bryanphan-the-3-minute-barista-cold-brew-b7bdcc5f?utm_source=github&utm_medium=readme&utm_campaign=u-bryanphan-the-3-minute-barista-cold-brew-b7bdcc5f)
 
-# The 3-Minute Barista Cold Brew Concentrate Formula (v6)
+# The 3-Minute Barista Cold Brew Concentrate Formula (v7)
 
 Entry for the make.fun competition
 [u-bryanphan-the-3-minute-barista-cold-brew-b7bdcc5f](https://make.fun/bounty/u-bryanphan-the-3-minute-barista-cold-brew-b7bdcc5f):
@@ -11,32 +11,33 @@ a jar, and a filter.
 
 ## The formula
 
-> 90g med-dark sea-salt-grind coffee +720g filtered 20C water 1:8, 1g salt vs bitter. 1L jar, wet, stir 30s, lid, fridge 18h. Paper-filter, no squeeze. ~540g=6x90g+90g ice. 7d.
+> 100g medium sea-salt-grind coffee, sift bitter dust, +800g filtered 20C water 1:8. 1.5L jar, stir 30s, lid, fridge 18h. Rinse paper-filter, no press. ~600g=6x100g+100g ice. 7d
 
-- Length: **174 characters / 174 bytes**, single line, pure ASCII
+- Length: **175 characters / 175 bytes**, single line, pure ASCII
   (gate is 1–180 characters; held to a 175 safety margin).
-- Ratio math: 720g / 90g = 1:8 brew ratio. Grounds retain roughly twice
-  their weight (~180g), so yield is ~540g — exactly 6 servings of
-  90g concentrate + 90g ice (final strength ~1:16 as the ice melts).
-- Anti-bitter secret: 1g salt in the steep, plus paper-filtering without
-  squeezing the grounds.
+- Ratio math: 800g / 100g = 1:8 brew ratio. Grounds retain roughly
+  twice their weight (~200g), so yield is ~600g — exactly 6 servings
+  of 100g concentrate + 100g ice (nominal 1:16 final strength as the
+  ice melts).
+- Anti-bitter secret: sift out the bitter dust (the fine particles
+  that over-extract long before the coarse grind does) before
+  steeping, rinse the paper filter so it adds no paper taste, and
+  never press the grounds.
 
-## Why v6 beats v5
+## Why v7 beats v6
 
-v5 (175 chars) had exact grams, the 1:8 ratio, medium-dark roast, filtered
-20C water, the salt secret, a 1L jar, no-squeeze paper filtering, yield,
-exact dilution grams, and storage life — but its grind cue was only the
-vague word "coarse", it never said to wet the grounds (dry pockets extract
-unevenly), and the serving was a bare "90g+90g" with no serving count.
+v6 (174 chars) kept the v3–v5 spec — 90g med-dark, 720g water, 1g
+salt against bitterness, ~540g yield, 6×90g servings — and only
+sharpened the wording. Salt masks bitterness; it does not stop it,
+and the 90/720/540 numbers are easy to misremember.
 
-v6 keeps every v5 specification and adds three judge-visible upgrades:
-a **sea-salt grind cue** (a size a home brewer can picture and repeat),
-an explicit **wet step** before the 30s stir (even extraction), and
-**6 servings** tied to the ~540g yield (`~540g=6x90g+90g ice`), so the
-batch plan is obvious at a glance. The budget comes from dropping the
-parentheses around the ratio and the redundant second "fridge" (the
-18h fridge steep already sets the storage context for "7d"). Full
-18-variant internal competition and scoring: `variants.md`.
+v7 changes the spec itself: **round 100g/800g numbers** (yield ~600g,
+6×100g servings — nothing to misweigh), a **medium roast** with less
+inherent bitterness than med-dark, a **1.5L jar** sized for the batch
+with stir headroom, and a new pro secret — **sift out the bitter
+dust** before the steep, so the fines never over-extract in the first
+place — plus a **rinsed paper filter** and gravity-only "no press".
+Full 18-variant internal competition and scoring: `variants.md`.
 
 ## Run
 
@@ -45,6 +46,7 @@ python3 main.py
 ```
 
 Writes the formula to `$MAKEFUN_OUTPUT_DIR/entry.txt` (falling back to
-`/output/entry.txt`), validating the character/byte gate, single-line and
-ASCII constraints, required specification tokens, and the ratio math before
-an atomic write with read-back verification (mode 0644).
+`/output/entry.txt`), validating the character/byte gate, single-line
+and ASCII constraints, required specification tokens, and the ratio
+math (brew ratio, yield, servings, 1:1 dilution to nominal 1:16)
+before an atomic write with read-back verification (mode 0644).
